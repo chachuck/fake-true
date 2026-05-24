@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คุณได้รับซองอั่งเปา TrueMoney Wallet!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .envelope-box {
+            text-align: center;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            max-width: 350px;
+            width: 90%;
+        }
+        .wallet-logo {
+            color: #ff5722;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .btn-open {
+            background-color: #ff5722;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255,87,34,0.4);
+            transition: transform 0.2s;
+        }
+        .btn-open:active {
+            transform: scale(0.95);
+        }
+        /* หน้าต่างผีหลอก (ซ่อนไว้ตอนแรก) */
+        #jumpscare {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        #jumpscare img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        /* แอนิเมชันหน้าจอสั่นตอนผีโผล่ */
+        @keyframes shake {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(0px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(2px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(2px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-box" id="main-box">
+        <div class="wallet-logo">TrueMoney Wallet</div>
+        <h3 style="color: #333; margin: 10px 0;">มีซองอั่งเปาส่งถึงคุณ!</h3>
+        <p style="color: #666; font-size: 14px;">เพื่อนของคุณได้สร้างซองอั่งเปาแจกเงินฟรี กดปุ่มด้านล่างเพื่อสุ่มรับเงินเข้าบัญชีได้เลย</p>
+        <button class="btn-open" onclick="triggerJumpscare()">เปิดซองอั่งเปา</button>
+    </div>
+
+    <div id="jumpscare">
+        <!-- เปลี่ยนลิงก์รูปผีตรง src ได้ตามใจชอบ -->
+        <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=1000" alt="Ghost">
+        <!-- ลิงก์เสียงกรี๊ด -->
+        <audio id="scream" src="https://www.soundjay.com/human/sounds/shriek-1.mp3" preload="auto"></audio>
+    </div>
+
+    <script>
+        function triggerJumpscare() {
+       
+            document.getElementById('main-box').style.display = 'none';
+            
+           
+            const ghostScreen = document.getElementById('jumpscare');
+            ghostScreen.style.display = 'flex';
+            ghostScreen.style.animation = "shake 0.1s infinite";
+            
+
+            const audio = document.getElementById('scream');
+            audio.play().catch(function(error) {
+                console.log("Browser blocked audio initially:", error);
+            });
+            
+
+            audio.volume = 1.0; 
+        }
+    </script>
+
+</body>
+</html>
